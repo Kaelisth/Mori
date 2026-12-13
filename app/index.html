@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Mori 音乐</title>
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<div id="library">
+ <div id="top"></div>
+ <nav></nav>
+ <header></header>
+ <main></main>
+ <div id="bar"></div>
+</div>
+<section id="expanded" inert>
+ <div id="backdrop"></div>
+ <div id="hero"></div>
+ <div id="words"><div id="verse"></div></div>
+ <div id="tools"></div>
+ <div id="viewModes"></div>
+ <button id="handle" data-act="collapse" aria-label="收起播放页" title="收起播放页 · Esc"></button>
+</section>
+<div id="window"></div>
+<div id="shade"></div>
+<aside inert></aside>
+<div id="popover"></div>
+<div id="notice" role="status"></div>
+<div id="drag">松开以添加到音乐库</div>
+<div id="compact"></div>
+<script type="module" src="./ui.js"></script>
+</body>
+</html>

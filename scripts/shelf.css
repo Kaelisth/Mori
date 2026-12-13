@@ -1,0 +1,41 @@
+#shelf{position:absolute;inset:-20rem -26rem 52rem -11rem;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 5%,black 95%,transparent);cursor:grab;touch-action:none}
+#shelf:active{cursor:grabbing}
+.record{position:absolute;bottom:1rem;left:calc(50% - 7.5rem);contain:layout paint style;width:var(--w);height:324rem;border-radius:4.3rem;overflow:hidden;color:var(--ink);cursor:pointer;background-color:var(--paper);background-image:linear-gradient(170deg,#ffffff03 32%,#27111a0b);transition:background-color .42s,color .28s,translate .28s var(--curve);box-shadow:inset 0 0 0 .5rem #ffffff10;will-change:transform}
+.record.open{cursor:default}
+#shelf:not(.moving) .record:hover:not(.open){translate:0 -5rem}
+#shelf.moving .record{transition-duration:.15s,.15s,.1s}
+#shelf.moving .cover,#shelf.moving .face{will-change:transform,opacity}
+.spine{position:absolute;left:0;top:0;width:var(--w);bottom:0;overflow:hidden}
+.spine>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:absolute;left:50%;top:10.8rem;height:16rem;width:265rem;transform-origin:top left;transform:rotate(90deg) translateY(-50%);line-height:16rem}
+.spine b{font-size:10.2rem;font-weight:700}
+.spine small{font-size:7.2rem;margin-left:4rem;color:inherit;opacity:.86;display:inline}
+.face{position:absolute;bottom:0;left:0;width:100%;height:94rem;padding:0 12.5rem;opacity:0}
+.record:not(.ready) :is(.cover,.face),.record.ready .spine{pointer-events:none}
+.art{position:relative;width:100%;height:100%;background-position:center;background-size:cover;background-repeat:no-repeat;overflow:hidden;flex:none}
+.art.blank{background-image:radial-gradient(circle at 20% 0%,#ffffff52,transparent 63%),linear-gradient(145deg,transparent,#0009);display:grid;place-items:center}
+.art.blank svg{width:35%;height:35%;color:#fff9}
+.cover{position:absolute;top:0;left:0;width:241rem;height:241rem;display:block;overflow:hidden;background:#0001;transform-origin:0 0;transition:none}
+.jacket{display:block;position:absolute;left:0;top:0;width:241rem;height:241rem;transform-origin:0 0}
+.cover:active{background:#0001}
+#shelf.moving .jacket{will-change:transform}
+.cover .art{transition:transform .55s var(--curve)}
+#shelf:not(.moving) .cover:enabled:hover .art{transform:scale(1.025)}
+#shelf:not(.moving) .cover:enabled:active .art{transform:scale(1.005)}
+.record[data-id=d1] .art{filter:saturate(.86) contrast(.95) brightness(1.02)}
+.record[data-id=d1]{background-image:linear-gradient(180deg,#ebd6cc0a,#49152511)}
+.albumName{display:block;text-align:left;font-size:18.7rem;font-weight:690;line-height:25rem;letter-spacing:.24rem;margin-top:6.8rem;width:98%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.albumName:active{transform:scale(.987)}
+.albumName:hover{color:inherit;opacity:.78}
+.albumMeta{display:flex;gap:8rem;align-items:center;font-weight:500;font-size:8rem;opacity:.74;margin-top:4.5rem}
+.albumMeta span{max-width:190rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.albumActions{display:flex;align-items:center;gap:7rem;position:absolute;bottom:2rem}
+.albumActions button{height:24rem;width:24rem;border-radius:50%;background:var(--veil);color:inherit}
+.albumActions button:first-child{width:36rem;height:36rem;background:#ffffffcf;color:#111}
+.albumActions button:hover{background:#fff;color:#111;box-shadow:0 2rem 8rem #0001}
+.albumActions .i-more{width:10rem;height:10rem}
+.albumActions .i-play{width:13rem;height:13rem}
+#timeline{position:absolute;left:0;right:0;bottom:2rem;height:36rem;padding-bottom:16rem;display:flex;justify-content:space-between;align-items:flex-end;cursor:ew-resize;touch-action:none}
+#timeline i{width:1.55rem;height:3.1rem;background:#eee;border-radius:2rem;min-width:1px;transform-origin:50% 100%}
+#timeline b{position:absolute;top:-.5rem;width:0;height:0;border-left:3rem solid transparent;border-right:3rem solid transparent;border-top:3.2rem solid #ddd;transform:translateX(-50%)}
+#timeline span{position:absolute;bottom:0;color:#64646a;font-size:6.9rem;font-weight:600;transition:color .24s}
+#timeline .active{color:#eee}

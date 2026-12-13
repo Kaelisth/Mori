@@ -1,0 +1,27 @@
+# Local dependencies, downloaded runtimes and portable builds
+node_modules/
+.cache/
+/pkg/*
+!/pkg/mori.nsi
+!/pkg/mori.ico
+/dist/
+*.exe
+
+# Test runs, listening data, tool caches and local overrides
+/logs/
+/testprofiles/
+/coverage/
+*.log
+*.tmp
+*.pyc
+__pycache__/
+.venv/
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

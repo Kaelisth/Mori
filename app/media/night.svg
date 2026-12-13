@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs>
+<linearGradient id="h" x1=".1" x2=".28" y2="1"><stop stop-color="#152335"/><stop offset=".5" stop-color="#37598b"/><stop offset=".73" stop-color="#708ca6"/><stop offset=".88" stop-color="#c7a79f"/><stop offset=".99" stop-color="#9e7583"/></linearGradient>
+<radialGradient id="m"><stop stop-color="#f7e0b3" stop-opacity=".5"/><stop offset="1" stop-color="#faddb7" stop-opacity="0"/></radialGradient>
+<filter id="a"><feTurbulence baseFrequency=".42" numOctaves="3" result="n"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs><path d="M0 0h800v800H0z" fill="url(#h)"/>
+<circle cx="585" cy="445" r="128" fill="url(#m)"/><circle cx="585" cy="445" r="32" fill="#f6eada"/>
+<path d="M0 558L180 607L362 576L530 638L650 630L800 587V800H0Z" fill="#344663"/>
+<path d="M0 603L60 616L118 652L292 641L511 670L632 611L800 662V800H0Z" fill="#21344b"/>
+<path d="M0 705L181 650L283 681L415 710L686 681L800 647V800H0Z" fill="#142135"/>
+<g fill="#ddd8c7"><text x="63" y="116" font-size="55" font-family="Georgia,serif">Night Letters</text><text x="67" y="157" font-size="14" font-family="sans-serif" letter-spacing="9">海の記憶</text><text x="64" y="746" font-size="12" font-family="Arial" letter-spacing="3">MORI · NOCTURNE  /  XII</text>
+<circle cx="191" cy="320" r="2"/><circle cx="309" cy="270" r="2"/><circle cx="266" cy="342" r="2"/><circle cx="522" cy="189" r="2"/><circle cx="647" cy="98" r="2"/></g>
+<rect width="800" height="800" filter="url(#a)" opacity=".18"/></svg>

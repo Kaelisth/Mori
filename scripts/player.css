@@ -1,0 +1,56 @@
+
+/* One shared cover, the original thumb and full artwork stay in layout. */
+#library,#expanded,.expanded #expanded,.flying #expanded{transition:none}
+.expanded #library{opacity:0;visibility:hidden}
+.flying :is(#library,#expanded){visibility:visible;will-change:opacity}
+.flying #expanded[inert]{pointer-events:none}
+#hero>*:not(.heroArt),#tools,#viewModes,.expanded #hero>*:not(.heroArt),.expanded #tools,.expanded #viewModes{transition:none;transform:none;opacity:1}
+#words,.expanded #words{transition:none;transform:none;opacity:1}
+#expanded.noLyrics #words{transform:translate3d(22rem,0,0);opacity:0}
+.flying #words,.flying #handle,.flying #tools,.flying #viewModes{transition:none}
+.flying #hero>*:not(.heroArt),.flying #words,.flying #tools,.flying #viewModes{will-change:transform,opacity}
+.flight{contain:paint;overflow:hidden;will-change:transform;box-shadow:0 12rem 24rem #1d112a48,0 3rem 7rem #120b1517}
+.flight>.art{position:absolute;inset:0}
+#handle{touch-action:none;cursor:pointer}
+#hero{transition:none}
+.shifting #hero,.shifting #words{will-change:transform,opacity}
+.song,.song:active{transition:color .2s,background .24s;transform:none}
+#bar .song:active{opacity:.8}
+.flying #bar .song{opacity:1}
+#handle:active{transform:none}
+#expanded.noLyrics #words,#expanded.noLyrics #tools{pointer-events:none}
+#expanded.noLyrics #hero{left:calc(22.55% - 140rem);transform:translate3d(27.45vw,0,0)}
+#expanded.noLyrics #tools{opacity:0}
+body:not(.expanded) .xonly{display:inline-flex}
+#window{transition:color .32s}
+#window button{overflow:hidden;transition:width .46s var(--curve),height .46s var(--curve),opacity .27s var(--curve),background-color .18s,color .18s}
+body:not(.expanded) #window .xonly{width:0;opacity:0;pointer-events:none;visibility:hidden}
+.expanded #window .xonly{visibility:visible}
+#window button .ic{transition:width .4s var(--curve),height .4s var(--curve)}
+#window button:last-child{border-top-right-radius:inherit}
+#expanded:before{pointer-events:auto}
+#tools,#viewModes{z-index:2}
+#viewModes button:hover,#expanded:not(.noLyrics) #viewModes button:first-child:hover{opacity:.96}
+.wash.moon{background:
+ radial-gradient(ellipse 59% 98% at 22% -9%,#bfaac3 0%,#b5a1b9 34%,transparent 89%),
+ radial-gradient(ellipse 63% 97% at 8% 101%,#694367 0%,#72496f 37%,transparent 87%),
+ radial-gradient(ellipse 78% 88% at 75% 109%,#1b537d 0%,#20416b 39%,transparent 88%),
+ linear-gradient(101deg,#946f90 9%,#222454 73%)}
+.moon:after{background:radial-gradient(ellipse 40% 60% at 50% 41%,#8b82ac26,transparent 92%)}
+#hero .trackSeek{top:338.5rem}
+.meta button{height:20.6rem;width:20.6rem;background:#ffedf41a}
+.meta button:hover{background:#ffffff34}
+.meta .label strong{font-weight:530;letter-spacing:.09rem}
+.meta .label small{line-height:14.3rem}
+.timeRow{font-size:8.4rem;color:inherit;opacity:.78}
+.quality{font-size:7.8rem;background:#ffedf41c}
+.transport{left:1rem;right:1rem}
+.transport button{width:48rem}
+.transport button:nth-child(3) .ic{width:27.6rem;height:27.6rem}
+.transport button:is(:first-child,:last-child) .ic{width:22rem;height:22rem;padding:3.7rem}
+.transport .active .ic{border-radius:5.4rem}
+#hero .louder{gap:7.4rem;left:-1rem;right:2rem;top:438.2rem}
+#hero .louder [data-act=loud]{margin-left:4.5rem}
+#expanded{color:#e9cdd1}
+#hero .louder .ic{width:17.8rem;height:17.8rem}
+#hero input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,currentColor var(--p),#ffe4ee4a var(--p))}

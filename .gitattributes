@@ -1,0 +1,18 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.webp binary
+*.ogg binary
+*.oga binary
+*.aac binary
+*.opus binary
+*.mp3 binary
+*.m4a binary
+*.wav binary
+*.webm binary
+*.flac binary
+*.mp4 binary
+app/ui.js linguist-generated=true
+app/app.css linguist-generated=true
+pkg/mori.nsi linguist-language=NSIS

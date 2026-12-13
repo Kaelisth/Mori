@@ -1,0 +1,46 @@
+const {launch,assert,path,fs}=require('./harness.cjs')
+const profile=path.resolve('testprofiles/from1-'+Date.now())
+const previous=process.argv[3]
+if (!previous || !fs.existsSync(previous)) throw Error('请将本地 Mori 1.0 的 app.asar 路径作为第二个参数传入')
+const file=path.resolve('tests/fixtures/media/春潮.flac')
+;(async()=>{
+ let v=await launch({profile,build:previous,size:[1250,739]})
+ let id,old
+ try{
+  const {p,app,wait,key,click}=v
+  await app.evaluate(({dialog},file)=>dialog.showOpenDialog=async()=>({filePaths:[file]}),file)
+  await key('Control+o')
+  await p.waitForSelector('.record[data-id^=f]')
+  await wait(500)
+  await click('[data-tab=songs]')
+  const local=p.locator('.row[data-id^=f]').first()
+  id=await local.getAttribute('data-id')
+  await local.locator('[data-act=like]').click()
+  await local.locator('[data-act=rowMenu]').click()
+  await click('[data-act=toList]');await click('[data-act=createFor]');await p.fill('#name','从老版本带来的歌单');await key('Enter')
+  await wait(500)
+  await local.click();await p.waitForSelector('body.playing')
+  await wait(2000);await key('Space');await key('m');await wait(630)
+  old=await p.evaluate(()=>JSON.parse(localStorage.mori))
+  console.log('v1',old.playlists,old.liked,old.id,old.pos,old.sort,old.mute)
+  assert.ok(old.liked.includes(id));assert.equal(old.playlists[0].ids[0],id)
+ }finally{await v.done()}
+ const saved=JSON.parse(fs.readFileSync(path.join(profile,'library.json'),'utf8'))
+ assert.ok(!saved[0].addedAt)
+ v=await launch({profile,build:process.argv[2],size:[1250,739]})
+ try{
+  const {p,click,wait,key}=v;await wait(720)
+  const next=await p.evaluate(()=>JSON.parse(localStorage.mori))
+  console.log('v1.1',next.playlists,next.liked,next.id,next.pos,next.sort,next.mute)
+  for(let k of ['liked','id','playlists','mute','queue'])assert.deepEqual(next[k],old[k],k)
+  assert.ok(Math.abs(next.pos-old.pos)<.45)
+  assert.equal(next.sort,'added')
+  assert.equal(await p.locator('[data-tab=songs] sup').textContent(),'13')
+  await click('[data-act=view]');await click('[data-act=removeDemos]')
+  await p.waitForFunction(()=>document.querySelector('[data-tab=songs] sup').textContent==='1')
+  await click('[data-tab=lists]');await click('[data-id^="p:"]');await wait(400)
+  assert.equal(await p.locator('.row').count(),1)
+  await click('.row');await p.waitForSelector('body.playing')
+  console.log('PASS upgrade incl. bookmarks and sample removal',await p.title())
+ }finally{await v.done()}
+})().catch(e=>{console.error(e);process.exitCode=1})

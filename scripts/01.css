@@ -1,0 +1,83 @@
+*{box-sizing:border-box;outline:0;-webkit-user-select:none}
+:root{font-size:min(.105820106vw,.178890877vh);--bg:#0b0b0d;--white:#f6f6f7;--muted:#88888f;--panel:#151517;--curve:cubic-bezier(.2,.83,.18,1);color-scheme:dark}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--white);font:500 10rem/1.4 "Segoe UI Variable","Segoe UI",Arial,"Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;background:none;border:0;outline:0;letter-spacing:inherit;-webkit-app-region:no-drag}
+button{display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;flex:none;transition:color .2s,background .24s,opacity .24s,transform .25s var(--curve),box-shadow .25s;border-radius:6rem}
+button:hover{color:white}
+button:active{transform:scale(.91)}
+button:focus-visible,[tabindex]:focus-visible{outline:1.4rem solid #c2bcff;outline-offset:1rem}
+img,svg{display:block;pointer-events:none;-webkit-user-drag:none}
+.ic{width:14rem;height:14rem;flex:none;overflow:visible}
+h2,h3,h4,p{margin:0}
+h2{font-size:15rem;line-height:1.25}h3{font-size:13rem}
+strong,small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+small{font-size:8rem;color:var(--muted);font-weight:500}
+::-webkit-scrollbar{width:4rem}::-webkit-scrollbar-thumb{background:#fff2;border-radius:3rem}
+#library,#expanded{position:fixed;inset:0;overflow:hidden}
+#library{transition:opacity .5s,transform .62s var(--curve);background:linear-gradient(#0b0b0d 70%,#0a0a0c)}
+#top{position:absolute;top:0;left:0;right:0;height:34rem;-webkit-app-region:drag}
+#window{position:fixed;z-index:50;top:0;right:0;display:flex;color:#cecdd2}
+#window button{width:30rem;height:22rem;border-radius:0}
+#window .ic{width:11.5rem;height:11.5rem}
+#window button:hover{background:#ffffff17}
+#window [data-act="close"]:hover{background:#d8414b;color:white}
+body:not(.expanded) .xonly{display:none}
+nav{position:absolute;left:0;top:59rem;bottom:14rem;width:46rem;display:flex;flex-direction:column;align-items:center}
+nav .brand img{width:26rem}
+.navIcons,.navBottom{display:flex;flex-direction:column;align-items:center;gap:5rem}
+.navIcons{margin-top:24rem}
+.navBottom{margin-top:auto;gap:8rem}
+nav .ic{width:14rem;height:14rem;stroke-width:1.55}
+nav button:not(.brand){height:31rem;width:31rem;border-radius:10rem;color:#aaaab1}
+nav button.selected,nav button:not(.brand):hover{background:#202024;color:#fff}
+#profile{position:relative;width:26rem;height:26rem;border-radius:50%}
+#profile .art{border-radius:50%;filter:saturate(.5)}
+#profile b{position:absolute;bottom:-1rem;right:-1rem;background:#da4939;color:white;border-radius:50%;width:10rem;height:10rem;display:grid;place-items:center;border:1rem solid var(--bg)}
+#profile .ic{width:7rem;height:7rem;stroke-width:2.6}
+header{position:absolute;top:39rem;left:72rem;right:26rem;height:33rem;display:flex;align-items:center;justify-content:space-between}
+.tabs,#sort,.titlebar{display:flex;align-items:center;height:100%;gap:18rem}
+.tabs button{color:#74747d;font-weight:700;font-size:13rem;height:100%;gap:4rem;letter-spacing:.1rem}
+.tabs button.current,.tabs button:hover{color:white}
+.tabs sup{font:600 8rem/1 "Segoe UI",Arial,sans-serif;align-self:center;position:relative;top:-1.4rem;opacity:.86}
+#sort{gap:13rem}
+#sort button{color:var(--muted);font-size:8.6rem;height:23rem;font-weight:600;border-radius:0}
+#sort button:hover,#sort .checked{color:white}
+#sort .checked{box-shadow:inset 0 -1rem #fff}
+#sort button:last-child,.pill{width:26rem;height:26rem;color:#eee;background:#1a1a1c;border-radius:50%;margin-left:2rem}
+#sort button:last-child:hover,.pill:hover{background:#303033}
+#sort .ic{width:11.5rem;height:11.5rem}
+main{position:absolute;left:72rem;right:26rem;top:calc(50% - 198.5rem);height:400rem}
+/* include shelf.css */
+
+#bar{position:absolute;left:calc(50% + 23rem);transform:translateX(-50%);bottom:10rem;height:42rem;display:flex;align-items:stretch;gap:4rem;color:#dedee0}
+.tile{background:#141416;border-radius:13rem;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0;box-shadow:0 2rem 5rem #0001}
+button.tile{width:34rem;color:#99999f}
+button.tile.active,.tile.active:hover{color:#bdb1e3}
+button.tile.active:after{content:'';position:absolute;width:2.6rem;height:2.6rem;bottom:9rem;border-radius:100%;background:currentColor}
+#bar [data-act=volume]{background:linear-gradient(#202023 30%,#39393b 31%);color:#e3e3e8}
+#bar .ic{width:13rem;height:13rem;stroke-width:1.6}
+#bar .tile:hover{background-color:#1c1c1f}
+#bar button.tile:hover{color:#fff;filter:brightness(1.12)}
+.info{width:170rem;justify-content:flex-start}
+.song{min-width:0;height:100%;flex:1;justify-content:flex-start;padding-left:5rem;gap:8rem}
+.thumb{display:block;position:relative;width:31rem;height:31rem;overflow:hidden;border-radius:9rem;flex-shrink:0}
+.thumb .art,.heroArt .art{position:absolute;inset:0}
+.label{display:block;min-width:0}
+.label strong{font-size:9rem;font-weight:650;line-height:1.46}
+.label small{font-size:7.9rem;line-height:1.44;color:#a9a9ae}
+.info [data-act=like]{width:19rem;height:100%;margin:0 10rem 0 1rem}
+.liked .ic{fill:currentColor}
+.liked .i-heart{color:#e8516d}
+.seek{width:194rem;justify-content:space-between;padding:0 12rem;font-size:8.3rem;font-weight:600;font-variant-numeric:tabular-nums}
+.seek span{z-index:1;pointer-events:none}
+.seek .remaining{color:#a2a2a7}
+.fill{position:absolute;inset:0;background:linear-gradient(135deg,#414143,#363638);transform-origin:left center;will-change:transform}
+input[type=range]{appearance:none;cursor:pointer;padding:0;margin:0;position:relative;height:16rem;width:100%;display:block;--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:5rem;background:linear-gradient(to right,currentColor var(--p),#ffffff38 var(--p));border-radius:99rem}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:9rem;height:9rem;margin-top:-2rem;border-radius:50%;background:currentColor;opacity:0;transition:opacity .24s}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb{opacity:1}
+.seek input{position:absolute;inset:0;opacity:0;height:100%;width:100%}
+.playgroup{width:101rem}
+.playgroup button{width:33%;height:100%;border-radius:10rem}
+.playgroup button:hover{background:#ffffff0e}
+.playgroup .i-pause,.playgroup .i-play{width:15rem!important;height:15rem!important}

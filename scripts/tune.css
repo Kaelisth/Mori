@@ -1,0 +1,47 @@
+
+body{width:100vw;height:100vh;font-family:"Segoe UI Variable Text","Segoe UI",Arial,"Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.tabs{gap:18rem}
+.tabs button{justify-content:flex-start;min-width:40rem;letter-spacing:.25rem}
+.tabs button:first-child{min-width:53rem}
+.tabs sup{font-size:8.2rem;letter-spacing:.08rem}
+#profile .art{background-size:359%!important;background-position:25% 63%!important;filter:saturate(.95) brightness(.9)}
+#bar{height:41.6rem;bottom:9.7rem}
+#bar button.tile{width:33.2rem}
+#bar [data-act=volume]{background:linear-gradient(#1a1a1d calc(100% - var(--volume,78%)),#363639 0)}
+#bar .tile:not(button):is(.info,.seek){border-radius:12.4rem}
+#bar .label strong{font-size:9.35rem}
+#bar .label small{font-size:8rem}
+.info [data-act=like]{margin-right:11rem}
+#bar [data-act=toggle] .ic{width:13.8rem!important;height:13.8rem!important}
+#bar .i-heart{width:12rem;height:12rem}
+#bar [data-act=repeat].active:after{bottom:9rem;height:2.1rem;width:2.1rem}
+#bar .playgroup,.tile{background-color:#141416}
+#bar .info .thumb{border-radius:8rem}
+#bar .tile.seek{color:#eaeaec}
+#bar .remaining{color:#bcbcc0}
+#bar .fill{background:linear-gradient(135deg,#3d3d40,#37373a)}
+.navIcons{margin-top:23.6rem}
+.titlebar .pill:disabled{opacity:.4;pointer-events:none}
+
+
+.songtable{overflow-anchor:none;overscroll-behavior:contain}
+.tableSpace{position:relative;width:100%}
+.tableBody{position:absolute;left:0;top:0;right:0}
+.row:focus-visible{outline-offset:-1.5rem}
+.emptyLike{font-size:10rem;opacity:.77}
+
+#timeline b{top:-1rem}
+#timeline span:not(:first-of-type){transform:translateX(-50%)}
+#bar .thumb .amber{border-radius:inherit;box-shadow:inset 0 0 0 2rem #eee5d7}
+.record.open{box-shadow:inset 0 0 0 .5rem #ffffff10,0 6rem 15rem #0202051a}
+#expanded .meta .label small{color:inherit}
+#expanded:not(.noLyrics) #viewModes{right:15rem}
+#hero .timeRow :is(.elapsed,.remaining){opacity:.78}
+.quality{letter-spacing:.05rem}
+.quality span{font-weight:650;transform:skew(-10deg)}
+
+.wash:not(.moon){background-image:radial-gradient(ellipse 83% 117% at 14% -8%,#ffffff2d,transparent 76%),radial-gradient(ellipse 100% 80% at 84% 104%,#191e3b73,transparent)}
+.colourField{position:absolute;inset:-2%;background-size:100% 100%;mix-blend-mode:soft-light;pointer-events:none}
+.topArtist.pinned .art{box-shadow:0 0 0 1.6rem #0b0b0d,0 0 0 2.6rem var(--personal)}
+.titlebar [data-act=pinArtist] .ic{fill:transparent;stroke:currentColor;stroke-width:1.55;color:#a6a4ae}
+.titlebar [data-act=pinArtist].pinnedStar .ic{fill:currentColor;stroke:currentColor;color:#dfb6c6}

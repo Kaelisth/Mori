@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "music-metadata": "^11.12.3"
+  },
+  "name": "mori-music",
+  "version": "1.1.0",
+  "productName": "Mori",
+  "main": "main.cjs",
+  "type": "module"
+}

@@ -1,0 +1,27 @@
+
+#words{top:6%;bottom:7%;left:46.5%;right:5.4%;mask-image:linear-gradient(transparent,#000 19%,#000 67%,transparent 98%);touch-action:none}
+#verse{top:37.15%;transition:none}
+.line{position:absolute;left:0;top:0;display:block;min-height:calc(71rem * var(--scale));padding:0 11rem calc(21.5rem * var(--scale));filter:none;opacity:1;transition:none;transform:none;text-align:left;cursor:pointer;overflow-anchor:none}
+.line:active,.line.focus,.line.focus:hover,.line.adjacent,.line.near,.line.outer,.line:hover,.sharp .line,.browsing .line,.browsing .line:not(.focus){opacity:1;filter:none;color:inherit}
+.line .verseText{text-align:left;transform-origin:0 center;opacity:.089;filter:blur(2rem);transform:scale(.96);transition:opacity .48s ease,filter .52s ease,transform .65s var(--curve)}
+.line strong,.noWords strong{font-size:calc(24.8rem * var(--scale));line-height:1.29;font-weight:690;letter-spacing:-.18rem;overflow-wrap:anywhere;white-space:normal}
+.line span,.line small{font-size:calc(11.5rem * var(--scale));font-weight:510;line-height:1.4;opacity:.54;display:block;margin-top:calc(1.1rem * var(--scale));color:inherit}
+.line small{font-size:calc(10.9rem * var(--scale));opacity:.5;margin-top:calc(2.6rem * var(--scale));letter-spacing:.04rem}
+.line.near .verseText{opacity:.155;filter:blur(1.8rem)}
+.line.adjacent .verseText{opacity:.226;filter:blur(1.36rem);transform:scale(.97)}
+.line.focus .verseText,.line.focus:hover .verseText{opacity:1;filter:none;transform:none}
+.pointing .line:not(.focus):hover .verseText{opacity:.69;filter:none}
+.settling .line{will-change:transform}
+.settling .line:not(.focus):hover .verseText{opacity:.22;filter:blur(1.25rem)}
+.sharp .line .verseText,.browsing .line .verseText,.browsing .settling .line .verseText,.sharp .settling .line .verseText{filter:none!important}
+.sharp .line:not(.focus) .verseText{opacity:.34}
+.browsing .line:not(.focus) .verseText{opacity:.54}
+.line:active .verseText{transform:scale(.975)}
+#tools{top:calc(50% - 1rem);gap:6.4rem}
+#tools [data-act=offset]{font-size:7.8rem}
+#tools .ic{width:13.5rem;height:13.5rem}
+#tools button{color:#ffebf4db}
+#tools .i-restore{height:15rem;width:15rem}
+#viewModes{bottom:18.3rem}
+@media(max-aspect-ratio: 3/2){#words{top:calc(50% - 245rem);height:490rem}}
+@media (prefers-reduced-motion:reduce){.line .verseText{transition:none}}
